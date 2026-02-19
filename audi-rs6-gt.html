@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audi RS6 GT — Quattro Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#070708;--surface:#101012;--surface2:#1a1a1e;
+  --border:rgba(255,255,255,.07);--text:#f0f0f0;--text2:#888;
+  --accent:#CC0000;--trans:.4s cubic-bezier(.25,.46,.45,.94);
+}
+[data-theme="light"]{
+  --bg:#f2f1ef;--surface:#fff;--surface2:#f5f4f1;
+  --border:rgba(0,0,0,.09);--text:#0c0c0c;--text2:#666;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background var(--trans),color var(--trans);cursor:none}
+
+.cur{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s}
+.cur-r{position:fixed;width:36px;height:36px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .1s ease}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 52px;background:linear-gradient(to bottom,rgba(7,7,8,.96) 0%,transparent 100%);transition:background var(--trans)}
+[data-theme="light"] header{background:linear-gradient(to bottom,rgba(242,241,239,.97),transparent)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:5px;color:var(--text);display:flex;align-items:center;gap:14px}
+.rings{display:flex}
+.rings span{display:block;width:17px;height:17px;border:2.5px solid var(--text);border-radius:50%;margin-left:-5px}
+.rings span:first-child{margin-left:0}
+.hctrl{display:flex;align-items:center;gap:18px}
+.langs{display:flex;gap:3px}
+.lb{background:none;border:1px solid var(--border);color:var(--text2);font-family:'Barlow',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 11px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.lb:hover,.lb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ttog{position:relative;width:52px;height:26px;background:var(--surface2);border:1px solid var(--border);border-radius:13px;cursor:pointer;flex-shrink:0}
+.ttog::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--accent);transition:transform .3s}
+[data-theme="light"] .ttog::after{transform:translateX(26px)}
+.tlbl{font-size:10px;letter-spacing:1.5px;color:var(--text2);text-transform:uppercase;min-width:36px}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transform-origin:center;will-change:transform}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.1) 100%),linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 50%)}
+[data-theme="light"] .hero-img::after{background:linear-gradient(to right,rgba(0,0,0,.78) 0%,rgba(0,0,0,.28) 55%,rgba(0,0,0,.06) 100%),linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 45%)}
+.hero-content{position:relative;z-index:2;padding:0 52px 80px;max-width:680px}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px;margin-bottom:20px;animation:fadeUp 1s ease both}
+.hero-tag::before{content:'';display:block;width:40px;height:1px;background:var(--accent)}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(68px,11vw,160px);line-height:.9;color:#fff;animation:fadeUp 1s .15s ease both}
+.hero-title span{color:var(--accent)}
+.hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(15px,2.5vw,27px);font-weight:300;letter-spacing:9px;color:rgba(255,255,255,.55);text-transform:uppercase;margin-top:10px;animation:fadeUp 1s .3s ease both}
+.hero-desc{font-size:15px;line-height:1.75;color:rgba(255,255,255,.58);font-weight:300;max-width:460px;margin-top:26px;animation:fadeUp 1s .45s ease both}
+.hero-btns{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap;animation:fadeUp 1s .6s ease both}
+.btn-p{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:16px 44px;background:var(--accent);color:#fff;border:none;cursor:pointer;position:relative;overflow:hidden;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.btn-p::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.14);transform:translateX(-100%);transition:transform .4s}
+.btn-p:hover::after{transform:translateX(0)}
+.btn-s{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:15px 44px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);cursor:pointer;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.btn-s:hover{border-color:var(--accent);color:var(--accent)}
+
+/* SPECS */
+.specs{position:relative;background:var(--surface)}
+.specs::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.specs-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.si{padding:28px 36px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;transition:background .3s}
+.si:last-child{border-right:none}
+.si:hover{background:var(--surface2)}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--text);line-height:1}
+.sv em{font-style:normal;font-size:22px;color:var(--accent)}
+.sl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text2);font-weight:700}
+.sbar{position:absolute;bottom:0;left:0;height:2px;background:var(--accent);transition:width 1.8s cubic-bezier(.25,.46,.45,.94);width:0}
+.si.iv .sbar{width:100%}
+
+/* GALLERY */
+.gallery{background:var(--bg)}
+.gallery-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:340px 280px;gap:3px}
+.gi{overflow:hidden;position:relative;background:var(--surface)}
+.gi:first-child{grid-row:span 2}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.25,.46,.45,.94);display:block}
+.gi:hover img{transform:scale(1.07)}
+.gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:22px;pointer-events:none}
+.gi:hover .gi-ov{opacity:1}
+[data-theme="light"] .gi-ov{background:linear-gradient(to top,rgba(0,0,0,.5),transparent)}
+.gi-lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#fff;font-weight:700}
+
+/* FEATURES */
+.features{padding:120px 52px;max-width:1400px;margin:0 auto}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:72px;gap:40px}
+.sec-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5.5vw,72px);line-height:1;color:var(--text)}
+.sec-desc{font-size:14px;line-height:1.85;color:var(--text2);max-width:360px;font-weight:300}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border)}
+.fc{background:var(--bg);padding:48px 40px;position:relative;overflow:hidden;transition:background .35s;cursor:default}
+.fc:hover{background:var(--surface)}
+.fc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.fc:hover::before{transform:scaleX(1)}
+.fc-num{font-family:'Bebas Neue',sans-serif;font-size:68px;position:absolute;top:-16px;right:20px;color:rgba(255,255,255,.04);z-index:0;line-height:1;transition:color .3s}
+[data-theme="light"] .fc-num{color:rgba(0,0,0,.05)}
+.fc:hover .fc-num{color:rgba(180,0,0,.09)}
+.fc-ico{width:52px;height:52px;margin-bottom:24px;position:relative;z-index:1}
+.fc-ico svg{width:100%;height:100%}
+.fc-title{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;letter-spacing:1px;color:var(--text);margin-bottom:10px;position:relative;z-index:1}
+.fc-text{font-size:14px;line-height:1.72;color:var(--text2);font-weight:300;position:relative;z-index:1}
+
+/* 3D ROTATE */
+.rot-sec{padding:100px 52px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;position:relative;overflow:hidden}
+.rot-sec::before{content:'RS6 GT';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:28vw;color:var(--border);opacity:.5;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none}
+.rot-inner{position:relative;z-index:1}
+.rot-title{font-family:'Bebas Neue',sans-serif;font-size:58px;color:var(--text);margin-bottom:6px}
+.rot-sub{font-size:11px;letter-spacing:4px;color:var(--text2);text-transform:uppercase;margin-bottom:52px}
+.stage{perspective:900px;display:inline-block;position:relative;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.rotcar{transform-style:preserve-3d;display:inline-block}
+.rotcar img{width:min(72vw,720px);height:auto;display:block;pointer-events:none;filter:drop-shadow(0 24px 64px rgba(180,0,0,.25));transition:opacity .35s ease}
+[data-theme="light"] .rotcar img{filter:drop-shadow(0 24px 48px rgba(0,0,0,.2))}
+.rot-hint{font-size:10px;letter-spacing:3px;color:var(--text2);text-transform:uppercase;margin-top:28px}
+.cols{display:flex;gap:14px;justify-content:center;margin-top:36px;align-items:center}
+.cdot{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;position:relative}
+.cdot.on{border-color:var(--text);transform:scale(1.18)}
+.cdot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--border);transition:border-color .2s}
+.cdot:hover::after{border-color:var(--text2)}
+.cname{font-size:11px;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-top:14px}
+
+/* CTA */
+.cta{padding:140px 52px;text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(180,0,0,.09) 0%,transparent 70%)}
+.cta-in{position:relative;z-index:1;max-width:820px;margin:0 auto}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,108px);line-height:.95;color:var(--text);margin-bottom:24px}
+.cta-title span{color:var(--accent)}
+.cta-sub{font-size:15px;color:var(--text2);line-height:1.75;font-weight:300;margin-bottom:48px}
+.cta-price{font-family:'Bebas Neue',sans-serif;font-size:54px;color:var(--text);margin-bottom:48px}
+.cta-price span{font-size:26px;color:var(--text2);vertical-align:middle}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{padding:52px 52px 36px;background:var(--surface);border-top:1px solid var(--border)}
+.fi{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.flogo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px}
+.flinks{display:flex;gap:32px;flex-wrap:wrap}
+.flinks span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);cursor:default;transition:color .2s}
+.flinks span:hover{color:var(--accent)}
+.fcopy{font-size:11px;color:var(--text2);letter-spacing:1px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.iv{opacity:1;transform:none}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+@media(max-width:960px){
+  header{padding:14px 24px}
+  .hero-content{padding:0 24px 64px}
+  .specs-inner{grid-template-columns:repeat(2,1fr)}
+  .si:nth-child(2n){border-right:none}
+  .si:nth-child(1),.si:nth-child(2){border-bottom:1px solid var(--border)}
+  .features{padding:80px 24px}
+  .fg{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gi:first-child{grid-row:span 1;grid-column:span 2;height:260px}
+  .gi{height:210px}
+  .rot-sec,.cta{padding:80px 24px}
+  footer{padding:40px 24px 28px}
+}
+@media(max-width:600px){
+  .langs{display:none}
+  .hero-title{font-size:62px}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .gi:first-child{grid-column:span 1;height:240px}
+  .gi{height:200px}
+  .sec-hd{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="rings"><span></span><span></span><span></span><span></span></div>
+    AUDI
+  </div>
+  <div class="hctrl">
+    <div class="langs">
+      <button class="lb on" onclick="setLang('ru')">RU</button>
+      <button class="lb" onclick="setLang('en')">EN</button>
+      <button class="lb" onclick="setLang('de')">DE</button>
+      <button class="lb" onclick="setLang('fr')">FR</button>
+    </div>
+    <span class="tlbl" id="tlbl">DARK</span>
+    <div class="ttog" onclick="toggleTheme()"></div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img">
+    <img id="heroImg"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_MJ.jpg/1920px-Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_MJ.jpg"
+      alt="Audi RS6 GT 2024" loading="eager">
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag" data-i18n="hero-tag">ОГРАНИЧЕННАЯ СЕРИЯ · 2024</div>
+    <div class="hero-title">RS6<br><span>GT</span></div>
+    <div class="hero-sub" data-i18n="hero-sub">Quattro · Performance · Legend</div>
+    <p class="hero-desc" data-i18n="hero-desc">Предельная эволюция. 630 л.с. битурбо V8. Технологии гоночного трека на дороге общего пользования. RS6 GT — не просто автомобиль, это манифест.</p>
+    <div class="hero-btns">
+      <button class="btn-p" data-i18n="btn-order">ЗАКАЗАТЬ СЕЙЧАС</button>
+      <button class="btn-s" data-i18n="btn-explore">УЗНАТЬ БОЛЬШЕ</button>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<div class="specs">
+  <div class="specs-inner">
+    <div class="si"><div class="sv">630<em>hp</em></div><div class="sl" data-i18n="spec-power">Мощность</div><div class="sbar"></div></div>
+    <div class="si"><div class="sv">3.3<em>s</em></div><div class="sl" data-i18n="spec-acc">0–100 км/ч</div><div class="sbar"></div></div>
+    <div class="si"><div class="sv">850<em>Nm</em></div><div class="sl" data-i18n="spec-torque">Крутящий момент</div><div class="sbar"></div></div>
+    <div class="si"><div class="sv">305<em>kph</em></div><div class="sl" data-i18n="spec-top">Макс. скорость</div><div class="sbar"></div></div>
+  </div>
+</div>
+
+<!-- GALLERY — реальные фото RS6 через Wikimedia Commons -->
+<section class="gallery">
+  <div class="gallery-grid">
+    <div class="gi">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_MJ.jpg/1280px-Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_MJ.jpg" alt="RS6 Front" loading="lazy">
+      <div class="gi-ov"><span class="gi-lbl" data-i18n="gal1">Экстерьер · Карбон</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_rear_MJ.jpg/960px-Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_rear_MJ.jpg" alt="RS6 Rear" loading="lazy">
+      <div class="gi-ov"><span class="gi-lbl" data-i18n="gal2">Задний диффузор</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/2020_Audi_RS6_Avant_quattro_interior.jpg/960px-2020_Audi_RS6_Avant_quattro_interior.jpg" alt="RS6 Interior" loading="lazy">
+      <div class="gi-ov"><span class="gi-lbl" data-i18n="gal3">Интерьер · Алькантара</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_left_%282%29.jpg/960px-Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_left_%282%29.jpg" alt="RS6 Detail" loading="lazy">
+      <div class="gi-ov"><span class="gi-lbl" data-i18n="gal4">22" Avus RS</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/2020_Audi_RS6_Avant_quattro_rear.jpg/960px-2020_Audi_RS6_Avant_quattro_rear.jpg" alt="RS6 Rear View" loading="lazy">
+      <div class="gi-ov"><span class="gi-lbl" data-i18n="gal5">Quattro AWD</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="sec-hd reveal">
+    <div>
+      <div class="sec-tag" data-i18n="feat-tag">Инженерное совершенство</div>
+      <div class="sec-title" data-i18n="feat-title">ТЕХНОЛОГИИ<br>НОВОГО УРОВНЯ</div>
+    </div>
+    <div class="sec-desc reveal" data-i18n="feat-desc">Каждый компонент RS6 GT разработан с единственной целью — максимальная производительность без компромиссов.</div>
+  </div>
+  <div class="fg">
+    <div class="fc reveal"><div class="fc-num">01</div><div class="fc-ico"><svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" stroke="#CC0000" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M20 28L28 16L36 28L28 40Z" fill="#CC0000" opacity=".8"/><circle cx="28" cy="28" r="4" fill="#fff"/></svg></div><div class="fc-title" data-i18n="f1-title">4.0L TFSI BITURBO V8</div><div class="fc-text" data-i18n="f1-text">Форсированный V8 с двойным турбонаддувом — 630 л.с. и 850 Нм. Cylinder-on-demand экономит топливо в круизном режиме.</div></div>
+    <div class="fc reveal" style="transition-delay:.1s"><div class="fc-num">02</div><div class="fc-ico"><svg viewBox="0 0 56 56" fill="none"><rect x="10" y="20" width="36" height="20" rx="3" stroke="#CC0000" stroke-width="1.5"/><path d="M18 30L26 24L34 30L42 24" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="28" cy="36" r="3" fill="#CC0000"/></svg></div><div class="fc-title" data-i18n="f2-title">QUATTRO AWD</div><div class="fc-text" data-i18n="f2-text">Система quattro нового поколения с активным распределением момента. Идеальная управляемость в любых условиях.</div></div>
+    <div class="fc reveal" style="transition-delay:.2s"><div class="fc-num">03</div><div class="fc-ico"><svg viewBox="0 0 56 56" fill="none"><path d="M28 8L48 20L48 36L28 48L8 36L8 20Z" stroke="#CC0000" stroke-width="1.5"/><path d="M28 18L38 24L38 32L28 38L18 32L18 24Z" fill="#CC0000" opacity=".3"/><circle cx="28" cy="28" r="5" fill="#CC0000"/></svg></div><div class="fc-title" data-i18n="f3-title">COILOVER SUSPENSION</div><div class="fc-text" data-i18n="f3-text">Лёгкая резьбовая подвеска, специально для GT. Регулируемая жёсткость и просвет — трек или трасса.</div></div>
+    <div class="fc reveal" style="transition-delay:.3s"><div class="fc-num">04</div><div class="fc-ico"><svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="18" stroke="#CC0000" stroke-width="1.5"/><path d="M22 28Q28 18 34 28Q28 38 22 28" fill="#CC0000" opacity=".6"/><line x1="28" y1="10" x2="28" y2="16" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="28" y1="40" x2="28" y2="46" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div class="fc-title" data-i18n="f4-title">RS CERAMIC BRAKES</div><div class="fc-text" data-i18n="f4-text">Карбон-керамика 440 мм, 10-поршневые суппорты. Стабильное торможение с 300 км/ч. На 15 кг легче стали.</div></div>
+    <div class="fc reveal" style="transition-delay:.4s"><div class="fc-num">05</div><div class="fc-ico"><svg viewBox="0 0 56 56" fill="none"><rect x="8" y="14" width="40" height="28" rx="4" stroke="#CC0000" stroke-width="1.5"/><circle cx="28" cy="28" r="6" fill="#CC0000" opacity=".7"/><line x1="8" y1="22" x2="48" y2="22" stroke="#CC0000" stroke-width=".8" opacity=".5"/></svg></div><div class="fc-title" data-i18n="f5-title">VIRTUAL COCKPIT PLUS</div><div class="fc-text" data-i18n="f5-text">12.3" кластер + 10.1" MMI. RS-режим с телеметрией и G-силами в реальном времени.</div></div>
+    <div class="fc reveal" style="transition-delay:.5s"><div class="fc-num">06</div><div class="fc-ico"><svg viewBox="0 0 56 56" fill="none"><path d="M28 10L44 20L44 36L28 46L12 36L12 20Z" stroke="#CC0000" stroke-width="1.5"/><path d="M28 20L36 25L36 31L28 36L20 31L20 25Z" fill="#CC0000" opacity=".4" stroke="#CC0000" stroke-width="1"/><path d="M28 25L31 27L31 29L28 31L25 29L25 27Z" fill="#fff"/></svg></div><div class="fc-title" data-i18n="f6-title">GT EXCLUSIVE PACKAGE</div><div class="fc-text" data-i18n="f6-text">Карбоновые капот и крылья, матовые 22" колёса, двойное антикрыло. Всего 660 экземпляров в мире.</div></div>
+  </div>
+</section>
+
+<!-- 3D ROTATE -->
+<section class="rot-sec">
+  <div class="rot-inner">
+    <div class="sec-tag" data-i18n="rot-tag">Интерактивно · Вращайте мышью</div>
+    <div class="rot-title" data-i18n="rot-title">ОСМОТРИТЕ ВЖИВУЮ</div>
+    <div class="rot-sub" data-i18n="rot-sub">Перетащите для поворота · Выберите ракурс</div>
+    <div class="stage" id="stage">
+      <div class="rotcar" id="rotcar">
+        <img id="carImg"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_MJ.jpg/1280px-Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_MJ.jpg"
+          alt="Audi RS6 GT">
+      </div>
+    </div>
+    <div class="rot-hint" data-i18n="rot-hint">← ТЯНИТЕ ДЛЯ ВРАЩЕНИЯ →</div>
+    <div class="cols">
+      <div class="cdot on" style="background:#ccc;border-color:#bbb" onclick="swapView(0,this)"></div>
+      <div class="cdot" style="background:#111;border-color:#444" onclick="swapView(1,this)"></div>
+      <div class="cdot" style="background:#c0392b" onclick="swapView(2,this)"></div>
+      <div class="cdot" style="background:#f5f5f5;border-color:#ddd" onclick="swapView(3,this)"></div>
+    </div>
+    <div class="cname" id="cname">Florett Silver — Спереди</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-in">
+    <div class="cta-title reveal" data-i18n="cta-title">ТОЛЬКО 660<br><span>АВТО</span><br>В МИРЕ</div>
+    <p class="cta-sub reveal" data-i18n="cta-sub">Audi RS6 GT — финальное выражение серии RS6 с двигателем внутреннего сгорания. Каждый автомобиль получает сертификат подлинности, пронумерованную табличку и индивидуальную конфигурацию.</p>
+    <div class="cta-price reveal" data-i18n="cta-price"><span>от</span> 22 990 000 ₽</div>
+    <div class="cta-btns reveal">
+      <button class="btn-p" data-i18n="cta-btn1">ЗАБРОНИРОВАТЬ</button>
+      <button class="btn-s" data-i18n="cta-btn2">ТЕСТ-ДРАЙВ</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="flogo">AUDI RS6 GT</div>
+    <div class="flinks">
+      <span data-i18n="nav-model">Модель</span>
+      <span data-i18n="nav-config">Конфигуратор</span>
+      <span data-i18n="nav-dealers">Дилеры</span>
+      <span data-i18n="nav-contact">Контакты</span>
+    </div>
+    <div class="fcopy">© 2024 Audi AG. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('button,.cdot').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';curR.style.width='50px';curR.style.height='50px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='36px';curR.style.height='36px';});
+});
+
+// THEME
+function toggleTheme(){
+  const h=document.documentElement,d=h.dataset.theme==='dark';
+  h.dataset.theme=d?'light':'dark';
+  document.getElementById('tlbl').textContent=d?'LIGHT':'DARK';
+}
+
+// I18N
+const T={
+  ru:{'hero-tag':'ОГРАНИЧЕННАЯ СЕРИЯ · 2024','hero-sub':'Quattro · Performance · Legend','hero-desc':'Предельная эволюция. 630 л.с. битурбо V8. Технологии гоночного трека на дороге общего пользования. RS6 GT — не просто автомобиль, это манифест.','btn-order':'ЗАКАЗАТЬ СЕЙЧАС','btn-explore':'УЗНАТЬ БОЛЬШЕ','spec-power':'Мощность','spec-acc':'0–100 км/ч','spec-torque':'Крутящий момент','spec-top':'Макс. скорость','feat-tag':'Инженерное совершенство','feat-title':'ТЕХНОЛОГИИ\nНОВОГО УРОВНЯ','feat-desc':'Каждый компонент RS6 GT разработан с единственной целью — максимальная производительность без компромиссов.','f1-title':'4.0L TFSI BITURBO V8','f1-text':'Форсированный V8 с двойным турбонаддувом — 630 л.с. и 850 Нм. Cylinder-on-demand экономит топливо в круизном режиме.','f2-title':'QUATTRO AWD','f2-text':'Система quattro нового поколения с активным распределением момента. Идеальная управляемость в любых условиях.','f3-title':'COILOVER SUSPENSION','f3-text':'Лёгкая резьбовая подвеска, специально для GT. Регулируемая жёсткость и просвет — трек или трасса.','f4-title':'RS CERAMIC BRAKES','f4-text':'Карбон-керамика 440 мм, 10-поршневые суппорты. Стабильное торможение с 300 км/ч. На 15 кг легче стали.','f5-title':'VIRTUAL COCKPIT PLUS','f5-text':'12.3" кластер + 10.1" MMI. RS-режим с телеметрией и G-силами в реальном времени.','f6-title':'GT EXCLUSIVE PACKAGE','f6-text':'Карбоновые капот и крылья, матовые 22" колёса, двойное антикрыло. Всего 660 экземпляров в мире.','rot-tag':'Интерактивно · Вращайте мышью','rot-title':'ОСМОТРИТЕ ВЖИВУЮ','rot-sub':'Перетащите для поворота · Выберите ракурс','rot-hint':'← ТЯНИТЕ ДЛЯ ВРАЩЕНИЯ →','cta-title':'ТОЛЬКО 660\nАВТО\nВ МИРЕ','cta-sub':'Audi RS6 GT — финальное выражение серии RS6. Каждый автомобиль получает сертификат подлинности, пронумерованную табличку и индивидуальную конфигурацию.','cta-price':'от 22 990 000 ₽','cta-btn1':'ЗАБРОНИРОВАТЬ','cta-btn2':'ТЕСТ-ДРАЙВ','nav-model':'Модель','nav-config':'Конфигуратор','nav-dealers':'Дилеры','nav-contact':'Контакты','gal1':'Экстерьер · Карбон','gal2':'Задний диффузор','gal3':'Интерьер · Алькантара','gal4':'22" Avus RS','gal5':'Quattro AWD'},
+  en:{'hero-tag':'LIMITED EDITION · 2024','hero-sub':'Quattro · Performance · Legend','hero-desc':'The ultimate evolution. 630 hp twin-turbo V8. Racetrack technology on public roads. The RS6 GT is not just a car — it\'s a manifesto.','btn-order':'ORDER NOW','btn-explore':'EXPLORE MORE','spec-power':'Power','spec-acc':'0–100 km/h','spec-torque':'Torque','spec-top':'Top Speed','feat-tag':'Engineering Excellence','feat-title':'NEXT LEVEL\nTECHNOLOGY','feat-desc':'Every component of the RS6 GT is engineered with a single goal — maximum performance without compromise.','f1-title':'4.0L TFSI BITURBO V8','f1-text':'Twin-turbo V8 delivering 630 hp and 850 Nm. Cylinder-on-demand saves fuel in cruise mode.','f2-title':'QUATTRO AWD','f2-text':'Next-gen quattro with active torque distribution. Perfect handling in all conditions.','f3-title':'COILOVER SUSPENSION','f3-text':'Lightweight coilover suspension exclusive to the GT. Adjustable stiffness — track or road.','f4-title':'RS CERAMIC BRAKES','f4-text':'Carbon-ceramic 440mm, 10-piston calipers. Stable braking from 300 km/h. 15 kg lighter.','f5-title':'VIRTUAL COCKPIT PLUS','f5-text':'12.3" cluster + 10.1" MMI. RS telemetry with live G-force readouts.','f6-title':'GT EXCLUSIVE PACKAGE','f6-text':'Carbon hood & fenders, matte 22" wheels, motorsport double wing. Only 660 units worldwide.','rot-tag':'Interactive · Drag to rotate','rot-title':'EXPLORE IN 3D','rot-sub':'Drag to rotate · Choose angle','rot-hint':'← DRAG TO ROTATE →','cta-title':'ONLY 660\nCARS\nWORLDWIDE','cta-sub':'The Audi RS6 GT is the final expression of the RS6 ICE line. Each car includes an authenticity certificate, numbered plaque and custom configuration.','cta-price':'from €249,000','cta-btn1':'RESERVE NOW','cta-btn2':'TEST DRIVE','nav-model':'Model','nav-config':'Configurator','nav-dealers':'Dealers','nav-contact':'Contact','gal1':'Exterior · Carbon','gal2':'Rear Diffuser','gal3':'Interior · Alcantara','gal4':'22" Avus RS','gal5':'Quattro AWD'},
+  de:{'hero-tag':'LIMITIERTE EDITION · 2024','hero-sub':'Quattro · Leistung · Legende','hero-desc':'Die ultimative Evolution. 630 PS Biturbo-V8. Rennstreckentechnologie auf öffentlichen Straßen. Der RS6 GT ist kein Auto — er ist ein Manifest.','btn-order':'JETZT BESTELLEN','btn-explore':'MEHR ERFAHREN','spec-power':'Leistung','spec-acc':'0–100 km/h','spec-torque':'Drehmoment','spec-top':'Höchstgeschwindigkeit','feat-tag':'Ingenieurskunst','feat-title':'TECHNOLOGIE\nAUF NÄCHSTEM NIVEAU','feat-desc':'Jedes Bauteil des RS6 GT ist für ein einziges Ziel gebaut — maximale Leistung ohne Kompromisse.','f1-title':'4.0L TFSI BITURBO V8','f1-text':'Biturbo-V8 mit 630 PS und 850 Nm. Zylinderabschaltung spart Kraftstoff im Reisemodus.','f2-title':'QUATTRO ALLRAD','f2-text':'Quattro der nächsten Generation mit aktiver Momentverteilung. Perfekte Handhabung in allen Bedingungen.','f3-title':'GEWINDEFAHRWERK','f3-text':'Leichtes Gewindefahrwerk exklusiv für den GT. Einstellbar für Rennstrecke oder Autobahn.','f4-title':'RS KERAMIKBREMSEN','f4-text':'Carbon-Keramik 440mm, 10-Kolben-Sättel. Stabile Verzögerung aus 300 km/h. 15 kg leichter.','f5-title':'VIRTUAL COCKPIT PLUS','f5-text':'12,3" Digitalinstrumente + 10,1" MMI. RS-Telemetriemodus mit Echtzeit-G-Kräften.','f6-title':'GT EXKLUSIVPAKET','f6-text':'Carbon-Haube und -Kotflügel, matte 22"-Räder, Motorsport-Doppelflügel. Nur 660 Einheiten weltweit.','rot-tag':'Interaktiv · Maus zum Drehen','rot-title':'IN 3D ERLEBEN','rot-sub':'Ziehen zum Drehen · Winkel wählen','rot-hint':'← ZIEHEN ZUM DREHEN →','cta-title':'NUR 660\nFAHRZEUGE\nWELTWEIT','cta-sub':'Der Audi RS6 GT ist der finale Ausdruck der RS6-Verbrenner-Baureihe. Jedes Fahrzeug erhält Echtheitszertifikat, nummeriertes Schild und individuelle Konfiguration.','cta-price':'ab 219.355 €','cta-btn1':'RESERVIEREN','cta-btn2':'PROBEFAHRT','nav-model':'Modell','nav-config':'Konfigurator','nav-dealers':'Händler','nav-contact':'Kontakt','gal1':'Exterieur · Carbon','gal2':'Heckspoiler','gal3':'Interieur · Alcantara','gal4':'22" Avus RS','gal5':'Quattro AWD'},
+  fr:{'hero-tag':'ÉDITION LIMITÉE · 2024','hero-sub':'Quattro · Performance · Légende','hero-desc':'L\'évolution ultime. 630 ch biturbo V8. Technologie de circuit sur route ouverte. La RS6 GT n\'est pas une voiture — c\'est un manifeste.','btn-order':'COMMANDER','btn-explore':'EN SAVOIR PLUS','spec-power':'Puissance','spec-acc':'0–100 km/h','spec-torque':'Couple','spec-top':'Vitesse max','feat-tag':'Excellence Technique','feat-title':'TECHNOLOGIE\nDE POINTE','feat-desc':'Chaque composant de la RS6 GT est conçu avec un seul objectif — performance maximale sans compromis.','f1-title':'4.0L TFSI BITURBO V8','f1-text':'V8 biturbo 630 ch, 850 Nm. Désactivation de cylindres en mode croisière.','f2-title':'QUATTRO AWD','f2-text':'Quattro nouvelle génération à répartition active. Maniabilité parfaite en toutes conditions.','f3-title':'SUSPENSION FILETÉE','f3-text':'Suspension filetée légère exclusive GT. Réglable pour circuit ou autoroute.','f4-title':'FREINS RS CÉRAMIQUE','f4-text':'Carbone-céramique 440mm, étriers 10 pistons. Freinage stable depuis 300 km/h. 15 kg de moins.','f5-title':'VIRTUAL COCKPIT PLUS','f5-text':'Combiné 12,3" + MMI 10,1". Mode RS avec télémétrie et forces G en temps réel.','f6-title':'PACK GT EXCLUSIF','f6-text':'Capot et ailes en carbone, jantes 22" mat, double aileron motorsport. Seulement 660 exemplaires.','rot-tag':'Interactif · Faites tourner','rot-title':'EXPLOREZ EN 3D','rot-sub':'Glisser pour tourner · Choisir l\'angle','rot-hint':'← FAIRE GLISSER →','cta-title':'SEULEMENT 660\nVOITURES\nDANS LE MONDE','cta-sub':'L\'Audi RS6 GT est l\'expression finale de la gamme RS6 thermique. Chaque voiture possède un certificat d\'authenticité, une plaque numérotée et une configuration personnalisée.','cta-price':'à partir de 249 000 €','cta-btn1':'RÉSERVER','cta-btn2':'ESSAI ROUTIER','nav-model':'Modèle','nav-config':'Configurateur','nav-dealers':'Concessionnaires','nav-contact':'Contact','gal1':'Extérieur · Carbone','gal2':'Diffuseur arrière','gal3':'Intérieur · Alcantara','gal4':'22" Avus RS','gal5':'Quattro AWD'}
+};
+function setLang(l){
+  document.querySelectorAll('.lb').forEach(b=>b.classList.remove('on'));
+  document.querySelector(`.lb[onclick="setLang('${l}')"]`).classList.add('on');
+  const t=T[l];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;if(t[k])el.textContent=t[k];
+  });
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('iv')}),{threshold:.1});
+document.querySelectorAll('.reveal,.si').forEach(el=>obs.observe(el));
+
+// 3D DRAG
+const rotcar=document.getElementById('rotcar');
+let drag=false,sx=0,rotY=0,tY=0,vel=0;
+const stg=document.getElementById('stage');
+stg.addEventListener('mousedown',e=>{drag=true;sx=e.clientX;e.preventDefault();});
+window.addEventListener('mousemove',e=>{if(!drag)return;const dx=e.clientX-sx;vel=dx*.22;tY+=dx*.22;sx=e.clientX;});
+window.addEventListener('mouseup',()=>drag=false);
+stg.addEventListener('touchstart',e=>{drag=true;sx=e.touches[0].clientX;},{passive:true});
+window.addEventListener('touchmove',e=>{if(!drag)return;const dx=e.touches[0].clientX-sx;vel=dx*.22;tY+=dx*.22;sx=e.touches[0].clientX;},{passive:true});
+window.addEventListener('touchend',()=>drag=false);
+(function anim(){
+  if(!drag){tY+=vel;vel*=.92;}
+  rotY+=(tY-rotY)*.1;
+  rotcar.style.transform=`perspective(900px) rotateY(${rotY}deg) rotateX(${Math.sin(Date.now()/3200)*1.8}deg)`;
+  requestAnimationFrame(anim);
+})();
+
+// VIEW SWAP
+const views=[
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_MJ.jpg/1280px-Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_MJ.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_rear_MJ.jpg/960px-Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_rear_MJ.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_left_%282%29.jpg/960px-Audi_RS_6_Avant_%28C8%2C_Facelift%2C_2023%29_front_left_%282%29.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/2020_Audi_RS6_Avant_quattro_interior.jpg/960px-2020_Audi_RS6_Avant_quattro_interior.jpg',
+];
+const vnames=['Florett Silver — Спереди','Mythos Black — Сзади','Florett Silver — Сбоку','GT Interior'];
+function swapView(i,dot){
+  document.querySelectorAll('.cdot').forEach(d=>d.classList.remove('on'));
+  dot.classList.add('on');
+  const img=document.getElementById('carImg');
+  img.style.opacity='0';
+  setTimeout(()=>{img.src=views[i];img.style.opacity='1';},300);
+  document.getElementById('cname').textContent=vnames[i];
+}
+
+// PARALLAX
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  const hi=document.querySelector('.hero-img img');
+  if(hi) hi.style.transform=`translateY(${y*.28}px) scale(1.06)`;
+  const hc=document.querySelector('.hero-content');
+  if(hc) hc.style.transform=`translateY(${y*.12}px)`;
+});
+</script>
+</body>
+</html>
